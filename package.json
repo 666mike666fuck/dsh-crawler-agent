@@ -1,0 +1,17 @@
+{
+  "name": "dsh-crawler-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "数据爬虫课程：从 TS 骨架到 dsh 最小 core + websearch tool + TUI",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "fetch": "node src/cli/fetch.ts",
+    "search": "node src/cli/search.ts",
+    "agent": "node src/index.ts",
+    "tui": "node src/tui/tui.ts",
+    "test": "node --test 'test/*.test.ts'"
+  }
+}
