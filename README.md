@@ -73,4 +73,8 @@ node src/tui/tui.ts
 - **provider 抽象**：core 只依赖 `ModelProvider.chat()`，真实 API 与离线 mock 可互换，测试不依赖网络。
 - **工具安全边界**：未注册工具、非法 JSON、超时、运行时异常统一转成 `ok=false` 的 ToolResult 回填给模型。
 - **多后端降级**：`Promise.allSettled` 并行请求，单后端失败不影响整体；结果按后端交错合并并按 URL 去重。
+- **反爬 / JS 渲染站点**：`web_fetch` 先走桌面 UA，正文过短或被拦时自动用移动 UA 重试并取更优结果；
+  同时提取 `<meta description>`、`og:*`、JSON-LD 与页面内嵌状态（`__INITIAL_STATE__` / `__NEXT_DATA__` / `RENDER_DATA` 等）。
+  识别到 `js_challenge`（如抖音的 JS 虚拟机壳）、`visitor_system`（微博访客验证）、`captcha` 时，
+  返回明确原因 + 可操作建议，并在正文不可用时自动回退到搜索摘要，保证 agent 仍能拿到信息。
 - **preset 管理**：`PresetManager` 维护 id→preset，注册查重、解析报错带可用列表；preset 决定系统提示、工具集与 provider 工厂。

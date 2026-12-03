@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
  * 极简 TUI（实验四）：readline + 彩色事件流
  * 命令：
@@ -109,11 +109,27 @@ rl.on("line", async (line) => {
     console.log(C.red(`请求失败: ${(err as Error).message}`));
   } finally {
     busy = false;
+    if (inputClosed) { exitIfClosed(); return; }
     rl.prompt();
   }
 });
 
+let inputClosed = false;
 rl.on("close", () => {
+  inputClosed = true;
+  if (busy) {
+    console.log(C.dim("\n(输入已结束，等待当前回答完成…)"));
+    return;
+  }
   console.log(C.dim("\nbye"));
   process.exit(0);
 });
+
+// 处理完一轮后，如果输入已经关闭（例如通过管道喂入问题），直接退出
+function exitIfClosed() {
+  if (inputClosed && !busy) {
+    console.log(C.dim("\nbye"));
+    process.exit(0);
+  }
+}
+
