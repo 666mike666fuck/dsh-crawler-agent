@@ -1,4 +1,4 @@
-import type { Tool, ToolResult } from "../core/types.ts";
+﻿import type { Tool, ToolResult } from "../core/types.ts";
 import { webSearch } from "./webSearch.ts";
 
 const DESKTOP_UA =
@@ -387,6 +387,7 @@ export function createWebFetchTool(): Tool {
             "",
             `[抓取提示] 该页面正文不可直接获取（原因：${why}${page.notes.length ? "，" + page.notes.join("；") : ""}）。`,
             "可选做法：1) 用 web_search 搜索标题或站点，读摘要；2) 换用官方 API / m. 站点 / 分享链接；3) 若必须正文，需要浏览器渲染或登录态。",
+            "注意：同一站点不要重复调用 web_fetch，已有摘要时直接据此作答。",
           );
           if (page.meta.description && !page.text.includes(page.meta.description)) {
             parts.push(`[meta 描述] ${page.meta.description}`);
@@ -403,3 +404,4 @@ export function createWebFetchTool(): Tool {
     },
   };
 }
+

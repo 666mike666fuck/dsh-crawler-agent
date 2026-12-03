@@ -1,4 +1,4 @@
-import type { AgentEvent, Message, ModelProvider } from "./types.ts";
+﻿import type { AgentEvent, Message, ModelProvider } from "./types.ts";
 import type { ToolRegistry } from "./tools.ts";
 import { Session } from "./session.ts";
 import { runAgentLoop } from "./agent-loop.ts";
@@ -22,6 +22,7 @@ const DEFAULT_SYSTEM_PROMPT = [
   "你是一个数据爬虫课程里的最小 agent。",
   "你可以调用 web_search 搜索互联网，调用 web_fetch 抓取网页正文。",
   "需要事实性信息时先搜索，再抓取最相关的链接；答案里给出信息来源 URL。",
+  "如果 web_fetch 对某个站点失败（例如抖音、微博等需要 JS 渲染或登录），最多换一次链接，随后直接用搜索摘要回答，不要反复重试。",
 ].join("\n");
 
 /**
@@ -66,3 +67,4 @@ export class Agent {
     return { answer, messages: this.session.history, steps };
   }
 }
+
